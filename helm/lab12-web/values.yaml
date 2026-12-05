@@ -4,10 +4,10 @@ image:
   tag: v3
 
 app:
-  owner: VARDAS_PAVARDE
+  owner: PAVARDE_VARDAS
   title: AKS testing with Helm
   version: v3
-  color: "#2563eb"
+  color: "#7c3aed"
 
 hpa:
   minReplicas: 2
