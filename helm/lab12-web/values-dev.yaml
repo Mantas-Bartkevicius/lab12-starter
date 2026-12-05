@@ -2,14 +2,13 @@ image:
   tag: v2
 
 app:
-  version: DEV
+  version: DEV-V2
   title: LAB12 - Development
   color: "#2563eb"
 
 hpa:
   minReplicas: 1
   maxReplicas: 2
-  targetCpu: 50
 
 service:
   type: ClusterIP

@@ -2,14 +2,13 @@ image:
   tag: v2
 
 app:
-  version: PROD
+  version: PROD-V2
   title: LAB12 - Production
   color: "#0f766e"
 
 hpa:
   minReplicas: 2
   maxReplicas: 5
-  targetCpu: 50
 
 service:
   type: LoadBalancer
