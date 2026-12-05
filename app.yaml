@@ -17,7 +17,7 @@ spec:
     spec:
       containers:
         - name: lab12-web
-          image: aks-lab12-MantasB-05.azurecr.io/lab12-web:v1
+          image: acrlab12lomzmma3tiuse.azurecr.io/lab12-web:v1
           imagePullPolicy: Always
           ports:
             - containerPort: 8080
