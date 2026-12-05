@@ -5,8 +5,8 @@ const http = require('node:http');
 const os = require('node:os');
 const PORT = Number(process.env.PORT || 8080);
 
-const OWNER = process.env.APP_OWNER || 'Studentas: VARDAS PAVARDE';
-const TITLE = process.env.APP_TITLE || 'Mano Kubernetes laboratorija';
+const OWNER = process.env.APP_OWNER || 'Studentas: Mantas Bartukas';
+const TITLE = process.env.APP_TITLE || 'Mano Kubernetes testine aplikacija';
 const VERSION = process.env.APP_VERSION || 'v1';
 const IMAGE_MESSAGE = `${VERSION}: Šis tekstas yra įdėtas į Docker atvaizdą (image) ir rodomas HTML puslapyje.`;
 const requestedColor = process.env.APP_COLOR || '#2563eb';
