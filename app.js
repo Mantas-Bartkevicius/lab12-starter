@@ -7,8 +7,8 @@ const PORT = Number(process.env.PORT || 8080);
 
 const OWNER = process.env.APP_OWNER || 'Studentas: Mantas Bartukas';
 const TITLE = process.env.APP_TITLE || 'Mano Kubernetes testine aplikacija';
-const VERSION = process.env.APP_VERSION || 'v1';
-const IMAGE_MESSAGE = `${VERSION}: Šis tekstas yra įdėtas į Docker atvaizdą (image) ir rodomas HTML puslapyje.`;
+const VERSION = process.env.APP_VERSION || 'v2';
+const IMAGE_MESSAGE = `${VERSION}: Atnaujintas Docker image, kuris buvo sukurtas naudojant Dockerfile ir patalpintas i Azure Container Registry (ACR).`;
 const requestedColor = process.env.APP_COLOR || '#2563eb';
 const COLOR = /^#[0-9a-fA-F]{6}$/.test(requestedColor) ? requestedColor : '#2563eb';
 
