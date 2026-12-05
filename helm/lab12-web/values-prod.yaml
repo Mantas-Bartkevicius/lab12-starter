@@ -1,0 +1,15 @@
+image:
+  tag: v3
+
+app:
+  version: PROD
+  title: LAB12 - Production
+  color: "#0f766e"
+
+hpa:
+  minReplicas: 2
+  maxReplicas: 5
+  targetCpu: 50
+
+service:
+  type: LoadBalancer

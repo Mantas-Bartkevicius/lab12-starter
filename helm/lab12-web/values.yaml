@@ -1,0 +1,17 @@
+# Student: set your registry login server and owner.
+image:
+  repository: --ACRLAB12-PASLAUGOS-PAVADINIMAS--.azurecr.io/lab12-web
+  tag: v3
+
+app:
+  owner: VARDAS_PAVARDE
+  title: AKS testing with Helm
+  version: v3
+  color: "#2563eb"
+
+hpa:
+  minReplicas: 2
+  maxReplicas: 5
+  targetCpu: 50
+service:
+  type: LoadBalancer
