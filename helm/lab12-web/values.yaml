@@ -1,12 +1,12 @@
 # Student: set your registry login server and owner.
 image:
   repository: acrlab12lomzmma3tiuse.azurecr.io/lab12-web
-  tag: v3
+  tag: v2
 
 app:
   owner: PAVARDE_VARDAS
   title: AKS testing with Helm
-  version: v3
+  version: v2
   color: "#7c3aed"
 
 hpa:
