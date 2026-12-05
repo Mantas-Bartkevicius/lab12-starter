@@ -1,6 +1,6 @@
 # Student: set your registry login server and owner.
 image:
-  repository: --ACRLAB12-PASLAUGOS-PAVADINIMAS--.azurecr.io/lab12-web
+  repository: acrlab12lomzmma3tiuse.azurecr.io/lab12-web
   tag: v3
 
 app:
