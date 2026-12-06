@@ -1,12 +1,13 @@
+# Student: set your ACR login server and owner before the first Helm install.
 image:
-  repository: acrlab12lomzmma3tiuse.azurecr.io/lab12-web
+  repository: --ACRLAB12-PASLAUGOS-PAVADINIMAS--.azurecr.io/lab12-web
   tag: v2
 
 app:
-  owner: PAVARDE_VARDAS
+  owner: VARDAS_PAVARDE
   title: AKS testing with Helm
-  version: v2
-  color: "#7c3aed"
+  version: v2  # Configuration label; not the Docker image tag.
+  color: "#2563eb"
 
 hpa:
   minReplicas: 2

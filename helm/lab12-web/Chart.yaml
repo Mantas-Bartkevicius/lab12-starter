@@ -1,6 +1,6 @@
 apiVersion: v2
 name: lab12-web
-description: LAB12 - Helm release for the SAME Node.js web application
+description: LAB12 - Helm release for the same Node.js web application
 version: 0.1.0
 appVersion: "2.0"
 type: application

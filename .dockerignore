@@ -1,5 +1,10 @@
-helm/
-*.zip
-*.docx
-*.md
-.git/
+.git
+.github
+node_modules
+*.log
+.env
+.env.*
+*.pem
+*.key
+kubeconfig*
+.kube

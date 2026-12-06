@@ -16,6 +16,8 @@ spec:
       labels:
         app: lab12-web
     spec:
+      serviceAccountName: lab12-web
+      automountServiceAccountToken: true
       containers:
         - name: lab12-web
           image: "{{ .Values.image.repository }}:{{ .Values.image.tag }}"
@@ -43,6 +45,18 @@ spec:
               valueFrom:
                 fieldRef:
                   fieldPath: spec.nodeName
+            - name: POD_NAMESPACE
+              valueFrom:
+                fieldRef:
+                  fieldPath: metadata.namespace
+            - name: NODE_IP
+              valueFrom:
+                fieldRef:
+                  fieldPath: status.hostIP
+            - name: POD_TEMPLATE_HASH
+              valueFrom:
+                fieldRef:
+                  fieldPath: metadata.labels['pod-template-hash']
           resources:
             requests:
               cpu: 100m

@@ -63,6 +63,8 @@ jobs:
           context: .
           push: true
           platforms: linux/amd64
+          build-args: |
+            IMAGE_TAG=${{ inputs.image_tag }}
           tags: ghcr.io/${{ steps.vars.outputs.owner }}/lab12-web:${{ inputs.image_tag }}
           labels: |
             org.opencontainers.image.source=https://github.com/${{ github.repository }}

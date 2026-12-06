@@ -1,6 +1,4 @@
-image:
-  tag: v2
-
+# PROD inherits the same v2 image, owner and CPU target from values.yaml.
 app:
   version: PROD-V2
   title: LAB12 - Production

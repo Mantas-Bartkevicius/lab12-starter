@@ -1,81 +1,41 @@
-# LAB12 v0.5 - GitHub Actions -> GHCR -> ACR -> AKS -> Helm
+# LAB12 - Azure Kubernetes Service (AKS), ACR ir Helm
 
-**No local Docker Engine or Docker Desktop needed.** This starter is paired with
-`LAB12_AKS_v05_be_vietinio_Docker.docx` (Lithuanian step-by-step lab).
+## Darbo failai
 
-## Architecture
+- `main.bicep` - AKS Free ir ACR Basic infrastruktura.
+- `app.js`, `Dockerfile` - Node.js aplikacija ir jos konteinerio atvaizdas.
+- `.github/workflows/build-image.yml` - GitHub Actions kuria v1 arba v2 atvaizda GHCR registre.
+- `app.yaml` - Deployment, Service, HPA ir versijoms skaityti skirti RBAC objektai.
+- `helm/lab12-web/` - tos pacios aplikacijos Helm Chart; DEV ir PROD konfiguracijos.
 
-1. The student edits `app.js` in a GitHub repository (or local VS Code).
-2. **GitHub Actions** (`.github/workflows/build-image.yml`) checks `app.js`,
-   builds the Docker image on a GitHub runner, and publishes `v1`/`v2` to GHCR.
-3. Make the GHCR package **Public** to allow an anonymous import.
-4. **Azure Cloud Shell** runs `az acr import --source ghcr.io/<owner>/lab12-web:v1`.
-5. **AKS** pulls the private ACR copy using a managed identity, and runs the app.
-6. `app.yaml` demonstrates Deployment, Service and HPA; Helm manages the same app.
+## Svarbiausias principas
 
-## Files
+Atvaizdo zyme (Docker build tag) ir aplikacijos konfiguracijos zyme yra skirtingi dalykai.
 
-- `.github/workflows/build-image.yml`: manually triggered V1/V2 Docker build on GitHub runners.
-- `main.bicep`: one file creates ACR Basic + AKS (in an existing resource group).
-- `app.js`: website + Pod metadata + limited CPU load endpoint, no npm dependencies.
-- `Dockerfile`: container recipe executed by GitHub Actions, **not by the student PC**.
-- `app.yaml`: one Kubernetes manifest (Deployment / Service / HPA).
-- `helm/lab12-web/`: Helm chart for **the same** Deployment and Service.
+| Etapas | Image | Keiciami failai |
+|---|---|---|
+| Pradinis diegimas | v1 | app.js, app.yaml |
+| Rolling update | v1 | app.yaml: APP_TITLE, APP_COLOR |
+| Naujas programos kodas | v2 | app.js: IMAGE_MESSAGE; po build/import app.yaml: image, APP_VERSION |
+| AKS upgrade | v2 | Azure klasterio versija |
+| Helm install | v2 | values.yaml: ACR adresas, owner |
+| Helm DEV upgrade | v2 | values-dev.yaml: app.version, app.color; pasirinktinai hpa.minReplicas ir maxReplicas |
+| Helm DEV rollback | v2 | Helm release revizija 1 |
 
-## Quick start: cloud build
+Pries pirmaji diegima pakeiskite `PAKEISKITE_ACR` ir `VARDAS_PAVARDE` faile app.yaml. Pries Helm diegima pakeiskite ACR pavadinima ir owner faile values.yaml, atlikite Commit/Push ir Cloud Shell git pull. Helm DEV ir PROD paveldi v2 is values.yaml. V3 image kurti nereikia. DEV upgrade metu galima naudoti `DEV-V2-TEST` (arba darbo aprase nurodyta `DEV-V3`, kuri yra tik konfiguracijos zyme), spalva `#dc2626`, pasirinktinai HPA ribas 2-3. Po rollback griztama i v2 ir pradine DEV konfiguracija (HPA 1-2).
 
-- Create a **public** GitHub repository under your account and upload contents of
-  `lab12-starter/` to the **repository root**, including hidden `.github/workflows/`.
-  (If lecturer provides a template GitHub repo, use "Use this template" instead.)
-- Edit `IMAGE_MESSAGE` in `app.js` and commit the V1 text.
-- On GitHub go to **Actions > LAB12 - Build and publish image > Run workflow > v1**.
-- Confirm green build and publish logs.
-- Open your GitHub profile > Packages > `lab12-web` > Package settings, set
-  **Change visibility > Public** if the package is private by default.
-- Find the package URL: `ghcr.io/<your-github-username-lowercase>/lab12-web:v1`.
+## Svetaines laukai
 
-## Azure Cloud Shell Bash (after Bicep deployment)
+- Docker image (build tag): Dockerfile ARG/ENV, verte perduodama per GitHub Actions. Tai build metu irasyta zyme, o ne kriptografinis image digest.
+- Konfiguracijos zyme: APP_VERSION is app.yaml arba Helm values.
+- Control Plane (API Server): Kubernetes API `/version`.
+- Node Kubernetes (kubelet): Node status.nodeInfo.kubeletVersion.
+- Node/Pod vardai ir IP, namespace, Pod sablono hash: Kubernetes Downward API.
 
-    GH_OWNER="jusu-github-vardas-mazosiomis"
-    az acr import -n "$ACR" \
-      --source "ghcr.io/$GH_OWNER/lab12-web:v1" \
-      --image lab12-web:v1
-    az acr repository show-tags -n "$ACR" --repository lab12-web -o table
-    az aks update -g "$RG" -n "$AKS" --attach-acr "$ACR"
+Pod neturi atskiros Kubernetes versijos. API Server ir kubelet informacija atnaujinama kas 15 sekundziu; jei API ar RBAC nepasiekiami, puslapis veikia toliau ir rodo, kad versija nepasiekiama. Mygtukas "Siusti nauja uzklausa" atnaujina rodoma informacija. /healthz, /api/info ir /api/load islieka suderinami su ankstesniu darbu ir tikrintuvu.
 
-- In `app.yaml` and Helm `values.yaml`, change `PAKEISKITE_ACR` to the real ACR name
-  and `VARDAS_PAVARDE` to your identifying text.
-- The `main.bicep` ACR uses **RBAC Registry Permissions** mode, so `--attach-acr`
-  is expected to work if the user has permission to assign Azure roles.
-- Never paste Azure secrets or credentials into GitHub source code.
+## RBAC ir saugumas
 
-## How to make V2
+App.yaml dabar sudaro 6 YAML objektai, ne 3: ServiceAccount, ClusterRole, ClusterRoleBinding, Deployment, Service, HPA. Helm sukuria analogiskus objektus kiekvienai aplinkai. ClusterRole leidzia tik GET /version ir GET Node objektus (visame klasteryje, ne viename namespace). Diegianciam vartotojui reikia teisiu sukurti siuos RBAC objektus. Nera Secret skaitymo ar Kubernetes resursu keitimo teisiu. Jei Azure prenumeratos politika neleidzia kurti RBAC objektu, kreipkites i destytoja; nesuteikite cluster-admin vien del versiju rodymo.
 
-1. Change `IMAGE_MESSAGE` again in `app.js`, commit.
-2. GitHub Actions > Run workflow > **v2**. Verify package image tag `v2`.
-3. Cloud Shell: `az acr import -n "$ACR" --source "ghcr.io/$GH_OWNER/lab12-web:v2" --image lab12-web:v2`.
-4. Set image tag to `v2` in `app.yaml`; use `kubectl apply` and see rolling update.
-5. In the Helm section, delete manifest-controlled objects first, then `helm install`.
-
-## Educational caveats
-
-- Public GHCR means anyone can pull the demonstration image. Keep credentials
-  and personal data out of the source code. Public GitHub repositories can use
-  standard GitHub-hosted Actions runners without runner-minute charges.
-- `az acr build` is often blocked on Azure for Students / free-credit subscriptions.
-  Cloud Shell also has no Docker daemon. Neither is required by this lab.
-- Docker image V1/V2 is different from Kubernetes `APP_TITLE` / `APP_COLOR`
-  configuration, and from AKS control-plane / node upgrades.
-- Some Azure for Students accounts lack role assignment permissions needed for
-  `--attach-acr`; if so, ask lecturer to help or (for testing) reference the
-  **public GHCR image directly** in Kubernetes YAML / Helm values.
-- The `Standard_D2s_v4` AKS System Node size is an experiment: Azure's actual
-  minimum SKU and quota requirements may differ; check the portal before building.
-- CPU workload endpoint is intentionally public and must be used only in this
-  short-lived classroom exercise. Delete the entire LAB12 RG after collecting proof.
-
-## Smoke checks
-
-    kubectl get deploy,pod,svc,hpa -n lab12
-    helm lint ./helm/lab12-web
-    helm template lab12 ./helm/lab12-web -n lab12
+Tai laikina mokomoji aplikacija: viesas puslapis rodo demonstracine infrastruktura, o /api/load sukuria CPU apkrova. Nenaudokite produkcijoje ir po darbo pasalinkite tik savo LAB12 Resource Group. Pries trinant atlikite tikrinima ir issaugokite ataskaitos rezultatus.
