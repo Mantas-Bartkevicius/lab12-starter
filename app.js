@@ -7,9 +7,9 @@ const PORT = Number(process.env.PORT || 8080);
 
 const OWNER = process.env.APP_OWNER || 'Studentas: Mantas Bartukas';
 const TITLE = process.env.APP_TITLE || 'Mano Kubernetes kepykla';
-const VERSION = process.env.APP_VERSION || 'v1';
-const IMAGE_MESSAGE = `${VERSION}: Šis tekstas yra įdėtas į Docker atvaizdą (image) ir rodomas HTML puslapyje.`;
-const requestedColor = process.env.APP_COLOR || '#2563eb';
+const VERSION = process.env.APP_VERSION || 'v2';
+const IMAGE_MESSAGE = `${VERSION}: sdgd ttyjnx thzg djytd rtxkyh xyfjtdyxg EWfeg egzbf jyuk j, gliuku`;
+const requestedColor = process.env.APP_COLOR || '#f59e0b';
 const COLOR = /^#[0-9a-fA-F]{6}$/.test(requestedColor) ? requestedColor : '#2563eb';
 
 const POD_NAME = process.env.POD_NAME || os.hostname();
