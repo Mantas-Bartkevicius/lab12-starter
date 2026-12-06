@@ -10,8 +10,8 @@ const PORT = Number(process.env.PORT || 8080);
 
 // Edit these defaults in VS Code before the first image build.
 // APP_* environment variables from app.yaml / Helm override the defaults.
-const OWNER = process.env.APP_OWNER || 'VARDAS_PAVARDE';
-const TITLE = process.env.APP_TITLE || 'Mano AKS laboratorija';
+const OWNER = process.env.APP_OWNER || 'Mantas BArtukas';
+const TITLE = process.env.APP_TITLE || 'Mano AKS kepyklėlė';
 const VERSION = process.env.APP_VERSION || 'v1'; // configuration label, NOT the image tag
 const IMAGE_MESSAGE = 'IMAGE V1: mano pirmoji konteinerizuota aplikacija.';
 const IMAGE_TAG = process.env.LAB_IMAGE_TAG || 'local'; // baked in by Dockerfile
