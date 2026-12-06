@@ -50,13 +50,13 @@ spec:
       automountServiceAccountToken: true
       containers:
         - name: lab12-web
-          image: PAKEISKITE_ACR.azurecr.io/lab12-web:v1
+          image: acrlab12mz5rng4n34gcy.azurecr.io/lab12-web:v1
           imagePullPolicy: Always
           ports:
             - containerPort: 8080
           env:
             - name: APP_OWNER
-              value: "VARDAS_PAVARDE"
+              value: "Mantas Bartukas"
             - name: APP_TITLE
               value: "Mano AKS laboratorija"
             - name: APP_VERSION
